@@ -4,7 +4,7 @@ Code128, EAN-13, EAN-8 바코드와 QR코드를 브라우저에서 바로 생성
 
 ## 라이브 주소
 
-https://tmdgjsdll-cyber.github.io/free-barcode-qr-generator/
+https://barcode.rttp.kr/
 
 ## 주요 기능
 

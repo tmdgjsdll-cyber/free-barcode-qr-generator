@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tmdgjsdll-cyber.github.io/free-barcode-qr-generator/sitemap.xml
+Sitemap: https://barcode.rttp.kr/sitemap.xml
