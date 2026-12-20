@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>무료 바코드·QR코드 생성기 (Code128 · EAN-13 · EAN-8 · QR) | 바코드랩</title>
+  <meta name="description" content="Code128, EAN-13, EAN-8 바코드와 QR코드를 설치·회원가입 없이 무료로 생성하세요. 크기·여백·색상·하단 텍스트 설정 후 PNG·SVG로 즉시 다운로드. 모든 처리는 브라우저 안에서만 이뤄집니다.">
+  <meta name="keywords" content="바코드 생성기, 무료 바코드, QR코드 생성기, Code128, EAN-13, EAN-8, 바코드 만들기, QR 만들기">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4256517596046842">
+  <link rel="canonical" href="https://tmdgjsdll-cyber.github.io/free-barcode-qr-generator/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="바코드랩">
+  <meta property="og:title" content="무료 바코드·QR코드 생성기 | 바코드랩">
+  <meta property="og:description" content="Code128·EAN-13·EAN-8 바코드와 QR코드를 브라우저에서 무료로 생성하고 PNG·SVG로 저장하세요.">
+  <meta property="og:url" content="https://tmdgjsdll-cyber.github.io/free-barcode-qr-generator/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 애드센스 승인 후 아래 주석을 해제하면 광고가 표시됩니다.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256517596046842" crossorigin="anonymous"></script>
+  -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "바코드랩 — 무료 바코드·QR코드 생성기",
+    "url": "https://tmdgjsdll-cyber.github.io/free-barcode-qr-generator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "Code128, EAN-13, EAN-8 바코드와 QR코드를 브라우저에서 생성하고 PNG·SVG로 다운로드하는 무료 도구"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "정말 무료인가요? 회원가입이나 워터마크가 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네, 완전 무료입니다. 회원가입·설치·결제가 필요 없고 결과물에 워터마크도 넣지 않습니다. 사이트 운영 비용은 광고 수익으로 충당합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "만든 바코드가 휴대폰으로 스캔되지 않아요.",
+        "acceptedAnswer": { "@type": "Answer", "text": "여백(quiet zone)을 충분히 두고, 전경과 배경 대비를 높게(검정 막대·흰 바탕) 유지하세요. 너무 작게 인쇄하면 판독률이 떨어지므로 EAN-13은 가로 3cm 이상을 권장합니다. 화면이 아닌 인쇄물을 스캔할 때는 잉크 번짐과 기울어짐도 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "EAN-13의 13번째 숫자는 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "12자리 데이터로 오류를 검출하는 체크 디지트입니다. 앞의 12자리만 입력하면 자동으로 계산해 드리고, 13자리를 입력하면 체크 디지트가 올바른지 검사합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "만든 바코드에 만료 기한이 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "없습니다. 생성된 PNG·SVG는 정적 이미지 파일이라 계정이나 만료 기한, 추적 기능이 없습니다. 한 번 저장하면 영구적으로 사용할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "QR코드에 한글을 넣을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. UTF-8 인코딩으로 한글, 영문, 숫자, 기호, URL을 모두 담을 수 있습니다. 한글은 영문보다 많은 용량을 차지하므로 긴 문장보다는 짧은 주소나 메뉴 링크를 권장합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "상업용으로 사용해도 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 상품 라벨, 매장 홍보물, 명함, 포스터 등 상업·비상업 목적으로 자유롭게 사용하실 수 있습니다. 다만 정식 GS1 상품 바코드(GTIN)가 필요하다면 GS1 Korea를 통해 발급받아야 합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "입력한 내용이 서버에 저장되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 바코드와 QR코드 생성은 전부 이용자의 브라우저 안에서 처리되며, 입력값을 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 입력한 내용도 함께 사라집니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "PNG와 SVG 중 어떤 형식을 선택해야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "인쇄물처럼 확대해도 선명해야 하는 곳에는 벡터 형식인 SVG를, 문서·메신저·홈페이지처럼 바로 붙여 넣어야 하는 곳에는 PNG를 권장합니다. PNG는 고해상도(4배)로 저장됩니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="바코드랩 홈">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 5v14M6.5 5v14M10 5v14M13.5 5v14M17 5v14M20.5 5v14" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </span>
+        <span>바코드랩<small>무료 바코드·QR코드 생성기</small></span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#tool">생성기</a>
+        <a href="#guide">사용법</a>
+        <a href="#sizes">바코드 규격</a>
+        <a href="#faq">FAQ</a>
+        <a href="about.html">소개·문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>무료 <em>바코드·QR코드</em> 생성기</h1>
+        <p class="lead">Code128, EAN-13, EAN-8 바코드와 QR코드를 설치 없이 브라우저에서 바로 만드세요. 크기·여백·색상까지 취향대로 설정하고 PNG 또는 SVG로 즉시 다운로드할 수 있습니다.</p>
+        <div class="hero-badges">
+          <span class="badge"><b>✓</b> 100% 무료</span>
+          <span class="badge"><b>✓</b> 회원가입 없음</span>
+          <span class="badge"><b>✓</b> 워터마크 없음</span>
+          <span class="badge"><b>✓</b> 서버 전송 없음</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tool" class="tool-section">
+      <div class="wrap">
+        <div class="tool-card">
+          <div class="tool-controls">
+            <div class="type-tabs" role="tablist" aria-label="코드 종류 선택">
+              <button type="button" class="type-tab" role="tab" id="tab-code128" data-type="code128" aria-selected="true">Code128</button>
+              <button type="button" class="type-tab" role="tab" id="tab-ean13" data-type="ean13" aria-selected="false">EAN-13</button>
+              <button type="button" class="type-tab" role="tab" id="tab-ean8" data-type="ean8" aria-selected="false">EAN-8</button>
+              <button type="button" class="type-tab" role="tab" id="tab-qr" data-type="qr" aria-selected="false">QR코드</button>
+            </div>
+
+            <div class="field">
+              <label for="valueInput" id="valueLabel">바코드 내용</label>
+              <input type="text" id="valueInput" value="SKU-2026-001" autocomplete="off" spellcheck="false" aria-describedby="valueHint">
+              <p class="hint" id="valueHint">영문·숫자·기호를 자유롭게 입력하세요. 예: SKU-2026-001</p>
+            </div>
+
+            <div class="field-row" id="barcodeSizeRow">
+              <div class="field" id="widthField">
+                <label for="widthRange"><span id="widthLabel">막대 두께</span> <span class="val"><span id="widthVal">2</span>px</span></label>
+                <input type="range" id="widthRange" min="1" max="4" step="0.5" value="2">
+              </div>
+              <div class="field" id="heightField">
+                <label for="heightRange">높이 <span class="val"><span id="heightVal">100</span>px</span></label>
+                <input type="range" id="heightRange" min="40" max="200" step="10" value="100">
+              </div>
+              <div class="field" id="qrSizeField" hidden>
+                <label for="qrSizeRange">QR 크기(모듈) <span class="val"><span id="qrSizeVal">6</span>px</span></label>
+                <input type="range" id="qrSizeRange" min="2" max="12" step="1" value="6">
+              </div>
+            </div>
+
+            <div class="field" id="qrOptionField" hidden>
+              <label for="qrEcl">QR 오류 정정 레벨
+                <span class="val" id="qrEclNote">M · 기본</span>
+              </label>
+              <select id="qrEcl">
+                <option value="L">L — 약 7% 복원 (가장 작은 코드)</option>
+                <option value="M" selected>M — 약 15% 복원 (권장)</option>
+                <option value="Q">Q — 약 25% 복원</option>
+                <option value="H">H — 약 30% 복원 (인쇄물·로고 삽입에 적합)</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="marginRange" id="marginLabel">여백 <span class="val"><span id="marginVal">10</span><span id="marginUnit">px</span></span></label>
+                <input type="range" id="marginRange" min="0" max="40" step="1" value="10">
+              </div>
+              <div class="field checkbox-field" id="showTextField">
+                <label><input type="checkbox" id="showText" checked> 하단에 내용 표시</label>
+              </div>
+            </div>
+
+            <div class="field-row colors">
+              <div class="field">
+                <label for="fgColor">전경색 (막대·모듈)</label>
+                <input type="color" id="fgColor" value="#101828">
+              </div>
+              <div class="field">
+                <label for="bgColor">배경색</label>
+                <input type="color" id="bgColor" value="#ffffff">
+              </div>
+            </div>
+            <div class="field" style="margin-top:-6px">
+              <button type="button" class="btn ghost small" id="swapColors">⇄ 전경색·배경색 바꾸기</button>
+            </div>
+
+            <p class="error" id="errorMsg" role="alert" hidden></p>
+          </div>
+
+          <div class="tool-preview">
+            <div class="preview-stage" id="previewStage" aria-live="polite">
+              <p class="preview-empty">미리보기가 여기에 표시됩니다.</p>
+            </div>
+            <div class="preview-meta" id="previewMeta">값을 입력하면 실시간으로 코드가 생성됩니다.</div>
+            <div class="download-row">
+              <button type="button" class="btn primary" id="downloadPng" disabled>⬇ PNG 다운로드</button>
+              <button type="button" class="btn secondary" id="downloadSvg" disabled>⬇ SVG 다운로드</button>
+            </div>
+            <p class="privacy-note">🔒 입력한 내용은 서버로 전송되지 않으며, 이 브라우저 안에서만 코드가 생성됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>3단계로 끝나는 바코드·QR 만들기</h2>
+          <p>복잡한 프로그램 설치 없이, 원하는 코드 종류를 고르고 값을 입력한 뒤 저장하면 끝입니다.</p>
+        </div>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>종류를 고르고 값 입력</h3>
+            <p>내부 관리용 SKU·택배 라벨은 <strong>Code128</strong>, 유통·상품용은 <strong>EAN-13</strong> 또는 <strong>EAN-8</strong>, 웹사이트 링크·매장 안내는 <strong>QR코드</strong>를 선택하고 내용을 입력합니다.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>옵션으로 모양 조정</h3>
+            <p>두께·높이·여백, 전경색과 배경색, 하단 텍스트 표시를 조절합니다. 미리보기를 보며 스캔에 무리 없는 대비와 여백을 유지하세요.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>PNG 또는 SVG로 저장</h3>
+            <p>온라인 문서·메신저에는 <strong>PNG</strong>, 인쇄물·디자인 작업에는 <strong>SVG</strong>를 내려받으세요. 결과물에는 워터마크가 없습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="types" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>바코드·QR 종류 한눈에 보기</h2>
+          <p>어떤 코드를 골라야 할지 헷갈릴 때 아래 표를 참고하세요.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>종류</th>
+                <th>담을 수 있는 내용</th>
+                <th>길이</th>
+                <th>주로 쓰는 용도</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Code128</strong></td>
+                <td>영문 대소문자, 숫자, 기호(AI 문자 포함)</td>
+                <td>가변 길이 (보통 20자 이내 권장)</td>
+                <td>내부 상품 코드(SKU), 택배·물류 라벨, 자산·문서 관리</td>
+              </tr>
+              <tr>
+                <td><strong>EAN-13</strong></td>
+                <td>숫자 13자리 (12자리 + 체크 디지트 1자리)</td>
+                <td>고정 13자리</td>
+                <td>소매 상품 바코드(GTIN), 스마트스토어·쿠팡·마트 상품 라벨</td>
+              </tr>
+              <tr>
+                <td><strong>EAN-8</strong></td>
+                <td>숫자 8자리 (7자리 + 체크 디지트 1자리)</td>
+                <td>고정 8자리</td>
+                <td>공간이 좁은 소형·소용량 상품 포장</td>
+              </tr>
+              <tr>
+                <td><strong>QR코드</strong></td>
+                <td>한글·영문·숫자·URL 등 (UTF-8)</td>
+                <td>최대 약 2,000자 (바이트 모드 기준)</td>
+                <td>홈페이지·메뉴 링크, 매장 이벤트, 리뷰 작성, 와이파이 접속, 명함</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="sizes" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>스마트스토어·쿠팡 바코드 규격 안내</h2>
+          <p>온라인 판매를 시작할 때 꼭 알아 두면 좋은 바코드 기초 지식입니다.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>① 상품 바코드는 EAN-13이 기본</h3>
+            <p>국내 유통 상품의 표준 바코드는 13자리 <strong>EAN-13(GTIN)</strong>입니다. 앞의 12자리로 상품을 식별하고, 마지막 13번째 자리는 앞자리 오류를 검출하는 <strong>체크 디지트</strong>입니다. 이 도구에서는 12자리만 입력하면 체크 디지트를 자동으로 계산해 줍니다.</p>
+            <ul>
+              <li>한국에서 GS1으로 발급되는 상품 코드는 보통 <code>880</code>으로 시작합니다.</li>
+              <li>GS1 표준의 EAN-13 기본 인쇄 크기(100%)는 가로 약 37.3mm × 세로 약 25.9mm이며, 최소 80%(가로 약 29.8mm) 이상을 권장합니다.</li>
+              <li>바코드 양쪽에는 흰색 여백(Quiet Zone)을 두어야 스캐너가 첫 막대와 끝 막대를 정확히 인식합니다.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>② 스마트스토어·쿠팡 판매 시 체크포인트</h3>
+            <p>플랫폼마다 상품 등록과 입고 라벨 규격이 조금씩 다릅니다. 아래 사항을 확인한 뒤 <strong>각 플랫폼 셀러센터의 최신 안내</strong>를 우선 적용하세요.</p>
+            <ul>
+              <li><strong>GTIN 확보:</strong> 상품 등록 시 상품 바코드(EAN-13 등)를 요구받을 수 있습니다. 정식 상품 코드가 없다면 GS1 Korea 발급 절차를 확인하세요.</li>
+              <li><strong>인쇄 품질:</strong> 검정 막대와 흰 바탕의 대비를 높게 유지하고, 잉크 번짐·기울기·접힘을 피하세요.</li>
+              <li><strong>라벨 크기·위치:</strong> 입고 라벨은 플랫폼이 지정한 규격(크기, 부착 위치, 용지)을 따르세요.</li>
+              <li><strong>코드 종류:</strong> 유통 상품은 EAN-13, 자체 운영용 라벨(재고·박스·배송)은 Code128을 많이 사용합니다.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>③ 인쇄·스캔이 잘 되는 비결</h3>
+            <ul>
+              <li>여백(Quiet Zone)은 기본값 이상으로 두고, 코드에 글자나 그림을 겹치지 마세요.</li>
+              <li>색상은 <strong>검정 전경 + 흰 배경</strong>이 가장 안정적입니다. 반전(흰 막대·검은 바탕)은 일부 스캐너에서 인식되지 않을 수 있습니다.</li>
+              <li>EAN-13·EAN-8은 바코드 규격상 지정된 숫자 위치가 있으므로 하단 텍스트 표시를 켜는 것이 좋습니다.</li>
+              <li>인쇄 후 반드시 실제 스캐너나 휴대폰 카메라로 한 번 읽어 보세요.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>④ QR코드 활용 팁</h3>
+            <ul>
+              <li><strong>링크가 길면</strong> 짧은 주소나 단축 URL을 넣어 모듈 수를 줄이면 더 작게 인쇄해도 잘 읽힙니다.</li>
+              <li><strong>인쇄물·로고 삽입</strong>에는 오류 정정 레벨 <code>Q</code> 또는 <code>H</code>를 권장합니다.</li>
+              <li>인쇄 최소 크기는 내용에 따라 다르지만, 일반적으로 2cm × 2cm 이상이면 인식률이 안정적입니다.</li>
+              <li>QR코드 안의 링크는 나중에 바꿀 수 없으므로, 상품 페이지 주소처럼 변하지 않는 주소를 넣는 것이 안전합니다.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note-box">ℹ️ 바코드 인쇄 규격과 플랫폼 정책은 변경될 수 있습니다. 실제 상품 등록·입고 전에는 GS1 Korea 및 각 플랫폼 셀러센터의 최신 규격 안내를 확인해 주세요. 이 페이지의 도구는 바코드 이미지를 만들어 주는 무료 도구이며, GS1 정식 상품 코드(GTIN)를 발급하지는 않습니다.</div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>자주 묻는 질문 (FAQ)</h2>
+          <p>사용 전에 많이 궁금해하시는 내용을 모았습니다.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>정말 무료인가요? 회원가입이나 워터마크가 있나요?</summary>
+            <div class="faq-a"><p>네, 완전 무료입니다. 회원가입·설치·결제가 필요 없고 결과물에 워터마크도 넣지 않습니다. 사이트 운영 비용은 광고 수익으로 충당합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>만든 바코드가 휴대폰으로 스캔되지 않아요.</summary>
+            <div class="faq-a"><p>여백(Quiet Zone)을 충분히 두고, 전경과 배경 대비를 높게(검정 막대·흰 바탕) 유지하세요. 너무 작게 인쇄하면 판독률이 떨어지므로 EAN-13은 가로 3cm 이상을 권장합니다. 화면이 아닌 인쇄물을 스캔할 때는 잉크 번짐과 기울어짐도 확인하세요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>EAN-13의 13번째 숫자는 무엇인가요?</summary>
+            <div class="faq-a"><p>12자리 데이터로 오류를 검출하는 체크 디지트입니다. 앞의 12자리만 입력하면 자동으로 계산해 드리고, 13자리를 입력하면 체크 디지트가 올바른지 검사합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>만든 바코드에 만료 기한이 있나요?</summary>
+            <div class="faq-a"><p>없습니다. 생성된 PNG·SVG는 정적 이미지 파일이라 계정이나 만료 기한, 추적 기능이 없습니다. 한 번 저장하면 영구적으로 사용할 수 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>QR코드에 한글을 넣을 수 있나요?</summary>
+            <div class="faq-a"><p>네. UTF-8 인코딩으로 한글, 영문, 숫자, 기호, URL을 모두 담을 수 있습니다. 한글은 영문보다 많은 용량을 차지하므로 긴 문장보다는 짧은 주소나 메뉴 링크를 권장합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>상업용으로 사용해도 되나요?</summary>
+            <div class="faq-a"><p>네. 상품 라벨, 매장 홍보물, 명함, 포스터 등 상업·비상업 목적으로 자유롭게 사용하실 수 있습니다. 다만 정식 GS1 상품 바코드(GTIN)가 필요하다면 GS1 Korea를 통해 발급받아야 합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>입력한 내용이 서버에 저장되나요?</summary>
+            <div class="faq-a"><p>아니요. 바코드와 QR코드 생성은 전부 이용자의 브라우저 안에서 처리되며, 입력값을 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 입력한 내용도 함께 사라집니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>PNG와 SVG 중 어떤 형식을 선택해야 하나요?</summary>
+            <div class="faq-a"><p>인쇄물처럼 확대해도 선명해야 하는 곳에는 벡터 형식인 SVG를, 문서·메신저·홈페이지처럼 바로 붙여 넣어야 하는 곳에는 PNG를 권장합니다. PNG는 고해상도(4배)로 저장됩니다.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">바코드랩</div>
+          <p class="footer-desc">설치도 회원가입도 없이 브라우저에서 바로 쓰는 무료 바코드·QR코드 생성기입니다. 입력한 내용은 서버가 아닌 내 기기 안에서만 처리됩니다.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#tool">생성기</a>
+          <a href="#guide">사용법</a>
+          <a href="#faq">FAQ</a>
+          <a href="about.html">소개·문의</a>
+          <a href="privacy.html">개인정보처리방침</a>
+        </div>
+      </div>
+      <div class="footer-copy">© 2026 바코드랩. 이 사이트는 GS1 Korea와 무관하며 정식 상품 코드(GTIN)를 발급하지 않습니다.</div>
+    </div>
+  </footer>
+
+  <script src="vendor/JsBarcode.all.min.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
