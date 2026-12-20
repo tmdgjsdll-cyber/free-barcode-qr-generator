@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>무료 바코드·QR코드 생성기 (Code128 · EAN-13 · EAN-8 · QR) | 바코드랩</title>
-  <meta name="description" content="Code128, EAN-13, EAN-8 바코드와 QR코드를 설치·회원가입 없이 무료로 생성하세요. 크기·여백·색상·하단 텍스트 설정 후 PNG·SVG로 즉시 다운로드. 모든 처리는 브라우저 안에서만 이뤄집니다.">
-  <meta name="keywords" content="바코드 생성기, 무료 바코드, QR코드 생성기, Code128, EAN-13, EAN-8, 바코드 만들기, QR 만들기">
+  <meta name="description" content="Code128, EAN-13, EAN-8 바코드와 QR코드를 설치·회원가입 없이 무료로 생성하세요. 크기·여백·색상 설정 후 PNG·SVG 즉시 다운로드, 여러 개 일괄 생성·ZIP 다운로드·A4 라벨 인쇄까지. 모든 처리는 브라우저 안에서만 이뤄집니다.">
+  <meta name="keywords" content="바코드 생성기, 무료 바코드, QR코드 생성기, Code128, EAN-13, EAN-8, 바코드 만들기, QR 만들기, 바코드 일괄 생성, 엑셀 바코드, A4 라벨 인쇄, ZIP 바코드">
   <meta name="robots" content="index, follow">
   <meta name="google-adsense-account" content="ca-pub-4256517596046842">
   <link rel="canonical" href="https://tmdgjsdll-cyber.github.io/free-barcode-qr-generator/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="바코드랩">
   <meta property="og:title" content="무료 바코드·QR코드 생성기 | 바코드랩">
-  <meta property="og:description" content="Code128·EAN-13·EAN-8 바코드와 QR코드를 브라우저에서 무료로 생성하고 PNG·SVG로 저장하세요.">
+  <meta property="og:description" content="Code128·EAN-13·EAN-8 바코드와 QR코드를 브라우저에서 무료로 생성하고 PNG·SVG 저장, 여러 개 일괄 생성과 A4 라벨 인쇄까지 지원합니다.">
   <meta property="og:url" content="https://tmdgjsdll-cyber.github.io/free-barcode-qr-generator/">
   <meta property="og:locale" content="ko_KR">
   <link rel="stylesheet" href="css/style.css">
@@ -33,7 +33,7 @@
     "inLanguage": "ko",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-    "description": "Code128, EAN-13, EAN-8 바코드와 QR코드를 브라우저에서 생성하고 PNG·SVG로 다운로드하는 무료 도구"
+    "description": "Code128, EAN-13, EAN-8 바코드와 QR코드를 브라우저에서 생성하고 PNG·SVG로 다운로드하는 무료 도구. 여러 개 일괄 생성, ZIP 다운로드, A4 라벨 인쇄 지원"
   }
   </script>
   <script type="application/ld+json">
@@ -80,6 +80,21 @@
         "@type": "Question",
         "name": "PNG와 SVG 중 어떤 형식을 선택해야 하나요?",
         "acceptedAnswer": { "@type": "Answer", "text": "인쇄물처럼 확대해도 선명해야 하는 곳에는 벡터 형식인 SVG를, 문서·메신저·홈페이지처럼 바로 붙여 넣어야 하는 곳에는 PNG를 권장합니다. PNG는 고해상도(4배)로 저장됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "여러 개의 바코드를 한 번에 만들 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 생성기 상단의 [여러 개 일괄 생성] 탭에서 한 줄에 하나씩 최대 100개까지 입력하고 일괄 생성을 누르면 격자 카드로 미리 보이며, 모두 ZIP으로 다운로드하거나 A4 3열 라벨로 인쇄(또는 PDF 저장)할 수 있습니다. 오류가 있는 줄(EAN 자릿수 오류 등)은 오류 카드로 표시되고 나머지 정상 줄은 그대로 생성됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "엑셀에 정리한 상품 목록으로 바코드를 만들 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 엑셀에서 상품명 열과 코드 열을 복사해 일괄 생성 입력창에 붙여넣으면 상품명, 코드(쉼표 또는 탭 구분) 형식이 자동으로 인식되어 상품명이 각 라벨 위에 표시됩니다. 코드 값만 있는 한 열만 붙여넣어도 됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "A4 라벨로 인쇄하거나 PDF로 저장하려면 어떻게 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "일괄 생성 후 [A4 라벨 인쇄 / PDF] 버튼을 누르면 인쇄 화면이 열립니다. 메뉴·설정·버튼은 자동으로 숨겨지고 A4 세로 용지에 3열 격자 라벨만 깔끔하게 출력됩니다. 인쇄 대화상자에서 대상을 'PDF로 저장'으로 선택하면 PDF 파일로 받을 수 있습니다." }
       }
     ]
   }
@@ -108,19 +123,24 @@
     <section class="hero">
       <div class="wrap">
         <h1>무료 <em>바코드·QR코드</em> 생성기</h1>
-        <p class="lead">Code128, EAN-13, EAN-8 바코드와 QR코드를 설치 없이 브라우저에서 바로 만드세요. 크기·여백·색상까지 취향대로 설정하고 PNG 또는 SVG로 즉시 다운로드할 수 있습니다.</p>
+        <p class="lead">Code128, EAN-13, EAN-8 바코드와 QR코드를 설치 없이 브라우저에서 바로 만드세요. 크기·여백·색상까지 취향대로 설정하고 PNG 또는 SVG로 즉시 다운로드할 수 있습니다. 여러 개는 일괄 생성으로 한 번에 만들고 ZIP·A4 라벨로 뽑으세요.</p>
         <div class="hero-badges">
           <span class="badge"><b>✓</b> 100% 무료</span>
           <span class="badge"><b>✓</b> 회원가입 없음</span>
           <span class="badge"><b>✓</b> 워터마크 없음</span>
           <span class="badge"><b>✓</b> 서버 전송 없음</span>
+          <span class="badge"><b>✓</b> 일괄 생성 지원</span>
         </div>
       </div>
     </section>
 
     <section id="tool" class="tool-section">
       <div class="wrap">
-        <div class="tool-card">
+        <div class="mode-tabs" role="tablist" aria-label="생성 모드 선택">
+          <button type="button" class="mode-tab" role="tab" id="modeTabSingle" data-mode="single" aria-selected="true">단일 생성</button>
+          <button type="button" class="mode-tab" role="tab" id="modeTabBatch" data-mode="batch" aria-selected="false">여러 개 일괄 생성</button>
+        </div>
+        <div class="tool-card" id="toolCard">
           <div class="tool-controls">
             <div class="type-tabs" role="tablist" aria-label="코드 종류 선택">
               <button type="button" class="type-tab" role="tab" id="tab-code128" data-type="code128" aria-selected="true">Code128</button>
@@ -129,10 +149,21 @@
               <button type="button" class="type-tab" role="tab" id="tab-qr" data-type="qr" aria-selected="false">QR코드</button>
             </div>
 
-            <div class="field">
+            <div class="field" id="valueField">
               <label for="valueInput" id="valueLabel">바코드 내용</label>
               <input type="text" id="valueInput" value="SKU-2026-001" autocomplete="off" spellcheck="false" aria-describedby="valueHint">
               <p class="hint" id="valueHint">영문·숫자·기호를 자유롭게 입력하세요. 예: SKU-2026-001</p>
+            </div>
+
+            <div class="field" id="batchField" hidden>
+              <label for="batchInput">코드 내용 <span class="val" id="batchCount">0 / 100</span></label>
+              <textarea id="batchInput" rows="7" spellcheck="false" autocomplete="off" placeholder="무선 마우스, SKU-2026-001&#10;기계식 키보드, SKU-2026-002&#10;SKU-2026-003" aria-describedby="batchHint"></textarea>
+              <div class="batch-input-tools">
+                <button type="button" class="btn ghost small" id="fillSample">예시 채우기</button>
+                <button type="button" class="btn ghost small" id="clearBatch">비우기</button>
+              </div>
+              <p class="hint" id="batchHint">한 줄에 하나씩 입력하세요. <code>상품명, 코드</code> 또는 엑셀에서 복사한 <code>상품명[탭]코드</code> 형식이면 상품명을 라벨로 함께 표시합니다. 최대 100개까지 생성됩니다.</p>
+              <button type="button" class="btn primary batch-generate" id="generateBatch">⚡ 일괄 생성</button>
             </div>
 
             <div class="field-row" id="barcodeSizeRow">
@@ -189,7 +220,7 @@
             <p class="error" id="errorMsg" role="alert" hidden></p>
           </div>
 
-          <div class="tool-preview">
+          <div class="tool-preview" id="singlePreview">
             <div class="preview-stage" id="previewStage" aria-live="polite">
               <p class="preview-empty">미리보기가 여기에 표시됩니다.</p>
             </div>
@@ -199,6 +230,22 @@
               <button type="button" class="btn secondary" id="downloadSvg" disabled>⬇ SVG 다운로드</button>
             </div>
             <p class="privacy-note">🔒 입력한 내용은 서버로 전송되지 않으며, 이 브라우저 안에서만 코드가 생성됩니다.</p>
+          </div>
+
+          <div class="tool-preview batch-preview" id="batchPreview" hidden>
+            <div class="batch-print-head print-only" id="batchPrintHead">바코드랩 일괄 라벨</div>
+            <div class="batch-toolbar">
+              <div class="batch-summary" id="batchSummary">아직 생성된 카드가 없습니다. 왼쪽에 코드를 입력하고 <strong>일괄 생성</strong>을 눌러 주세요.</div>
+              <div class="batch-actions">
+                <button type="button" class="btn primary" id="downloadZip" disabled>⬇ 모두 ZIP으로 다운로드</button>
+                <button type="button" class="btn secondary" id="printBatch" disabled>🖨 A4 라벨 인쇄 / PDF</button>
+              </div>
+            </div>
+            <p class="error" id="batchErrorMsg" role="alert" hidden></p>
+            <div class="batch-grid" id="batchGrid" aria-live="polite">
+              <p class="preview-empty batch-empty">한 줄에 하나씩 입력하고 <strong>일괄 생성</strong>을 누르면 여기에 카드가 표시됩니다.</p>
+            </div>
+            <p class="privacy-note">🔒 입력한 내용은 서버로 전송되지 않으며, 이 브라우저 안에서만 코드와 ZIP 파일이 만들어집니다.</p>
           </div>
         </div>
       </div>
@@ -226,6 +273,13 @@
             <h3>PNG 또는 SVG로 저장</h3>
             <p>온라인 문서·메신저에는 <strong>PNG</strong>, 인쇄물·디자인 작업에는 <strong>SVG</strong>를 내려받으세요. 결과물에는 워터마크가 없습니다.</p>
           </div>
+        </div>
+        <div class="guide-batch">
+          <div class="guide-batch-text">
+            <h3>여러 개를 한 번에? 일괄 생성 + A4 라벨 인쇄</h3>
+            <p><strong>[여러 개 일괄 생성]</strong> 탭에서는 한 줄에 하나씩 최대 100개까지 코드를 만들어 격자 카드로 미리 볼 수 있습니다. 엑셀에서 상품명·코드 두 열을 복사해 붙여넣으면 <code>상품명, 코드</code> 형식으로 인식해 상품명을 라벨로 표시하고, <strong>모두 ZIP으로 다운로드</strong>하거나 <strong>A4 3열 라벨</strong>로 한 번에 인쇄(PDF 저장)할 수 있습니다. 오류가 있는 줄은 오류 카드로 표시되고 나머지 정상 줄은 그대로 생성됩니다.</p>
+          </div>
+          <button type="button" class="btn primary guide-batch-btn" id="openBatchGuide">일괄 생성 탭 열기</button>
         </div>
       </div>
     </section>
@@ -364,6 +418,18 @@
           <details class="faq-item">
             <summary>PNG와 SVG 중 어떤 형식을 선택해야 하나요?</summary>
             <div class="faq-a"><p>인쇄물처럼 확대해도 선명해야 하는 곳에는 벡터 형식인 SVG를, 문서·메신저·홈페이지처럼 바로 붙여 넣어야 하는 곳에는 PNG를 권장합니다. PNG는 고해상도(4배)로 저장됩니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>여러 개의 바코드를 한 번에 만들 수 있나요?</summary>
+            <div class="faq-a"><p>네. 생성기 상단의 <strong>[여러 개 일괄 생성]</strong> 탭에서 한 줄에 하나씩 최대 100개까지 입력하고 <strong>일괄 생성</strong>을 누르면 격자 카드로 미리 보이며, <strong>모두 ZIP으로 다운로드</strong>하거나 <strong>A4 3열 라벨</strong>로 인쇄(또는 PDF 저장)할 수 있습니다. 오류가 있는 줄(EAN 자릿수 오류 등)은 오류 카드로 표시되고 나머지 정상 줄은 그대로 생성됩니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>엑셀에 정리한 상품 목록으로 바코드를 만들 수 있나요?</summary>
+            <div class="faq-a"><p>네. 엑셀에서 상품명 열과 코드 열을 복사해 일괄 생성 입력창에 붙여넣으면 <strong>상품명, 코드</strong>(쉼표 또는 탭 구분) 형식이 자동으로 인식되어 상품명이 각 라벨 위에 표시됩니다. 코드 값만 있는 한 열만 붙여넣어도 됩니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>A4 라벨로 인쇄하거나 PDF로 저장하려면 어떻게 하나요?</summary>
+            <div class="faq-a"><p>일괄 생성 후 <strong>[A4 라벨 인쇄 / PDF]</strong> 버튼을 누르면 인쇄 화면이 열립니다. 메뉴·설정·버튼은 자동으로 숨겨지고 A4 세로 용지에 3열 격자 라벨만 깔끔하게 출력됩니다. 인쇄 대화상자에서 대상을 'PDF로 저장'으로 선택하면 PDF 파일로 받을 수 있습니다.</p></div>
           </details>
         </div>
       </div>

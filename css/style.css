@@ -70,12 +70,23 @@ img, svg { max-width: 100%; }
 
 /* ── 도구 카드 ── */
 .tool-section { padding: 8px 0 40px; }
+.mode-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 480px; margin: 0 auto 16px;
+  background: #eff1f7; padding: 6px; border-radius: 16px;
+}
+.mode-tab {
+  border: 0; background: transparent; height: 46px; border-radius: 11px; font-family: inherit;
+  font-size: .96rem; font-weight: 800; color: var(--muted); cursor: pointer; transition: all .15s;
+}
+.mode-tab:hover { color: var(--text); }
+.mode-tab[aria-selected="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 2px 8px rgba(22, 26, 43, .12); }
 .tool-card {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 0;
   background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden;
 }
+.tool-card.batch-mode { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
 .tool-controls { padding: 28px; border-right: 1px solid var(--line); }
-.tool-preview { padding: 28px; display: flex; flex-direction: column; background: linear-gradient(180deg, #fbfbff, #f5f5fb); }
+.tool-preview { padding: 28px; display: flex; flex-direction: column; background: linear-gradient(180deg, #fbfbff, #f5f5fb); min-width: 0; }
 
 .type-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: #eff1f7; padding: 5px; border-radius: 14px; margin-bottom: 22px; }
 .type-tab {
@@ -88,6 +99,7 @@ img, svg { max-width: 100%; }
 .field { margin-bottom: 16px; min-width: 0; }
 .field > label { display: flex; justify-content: space-between; align-items: baseline; font-size: .88rem; font-weight: 700; margin-bottom: 7px; color: #2b3145; }
 .field > label .val { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.field > label .val.over { color: var(--err); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field-row.colors { align-items: end; }
 
@@ -95,7 +107,17 @@ input[type="text"], input[type="number"], select {
   width: 100%; height: 46px; padding: 0 13px; border: 1.5px solid var(--line); border-radius: 12px;
   font-family: inherit; font-size: 1rem; color: var(--text); background: #fff; transition: border-color .15s, box-shadow .15s;
 }
-input[type="text"]:focus, input[type="number"]:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(79, 70, 229, .12); }
+textarea {
+  width: 100%; min-height: 168px; padding: 12px 13px; border: 1.5px solid var(--line); border-radius: 12px;
+  font-family: inherit; font-size: .95rem; line-height: 1.6; color: var(--text); background: #fff; resize: vertical;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea::placeholder { color: #9aa3b5; }
+input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(79, 70, 229, .12); }
+.batch-input-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.batch-input-tools .btn { height: 42px; }
+.batch-generate { width: 100%; margin-top: 10px; }
+.hint code, .guide-batch code { background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 6px; font-size: .85em; }
 input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
 input[type="color"] { width: 100%; height: 46px; padding: 4px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
 input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); vertical-align: -3px; margin-right: 4px; }
@@ -129,6 +151,35 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent);
 .btn.small { height: 46px; padding: 0 12px; font-size: .84rem; white-space: nowrap; }
 .privacy-note { margin: 14px 0 0; font-size: .8rem; color: var(--muted); text-align: center; line-height: 1.5; }
 
+/* ── 일괄 생성 ── */
+.batch-preview { gap: 14px; }
+.batch-toolbar { display: flex; flex-direction: column; gap: 10px; }
+.batch-summary { font-size: .88rem; color: var(--muted); font-weight: 600; line-height: 1.5; }
+.batch-summary strong { color: var(--text); }
+.batch-summary .sum-ok { color: var(--ok); }
+.batch-summary .sum-err { color: var(--err); }
+.batch-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.batch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; align-content: start; flex: 1; }
+.batch-empty { grid-column: 1 / -1; padding: 46px 16px; border: 1px dashed #d5dae8; border-radius: 14px; background: #fff; }
+.batch-card {
+  display: flex; flex-direction: column; min-width: 0; padding: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 2px 8px rgba(22, 26, 43, .04);
+}
+.batch-card-head { display: flex; align-items: center; gap: 6px; min-height: 22px; margin-bottom: 6px; min-width: 0; }
+.batch-card-num { flex: none; font-size: .68rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.batch-card-label { font-size: .84rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.batch-card-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px 4px; min-height: 88px; overflow: hidden; }
+.batch-card-stage svg { max-width: 100%; height: auto; display: block; }
+.batch-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; min-width: 0; }
+.batch-card-value { font-size: .74rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-variant-numeric: tabular-nums; }
+.batch-card-png { flex: none; height: 30px; padding: 0 10px; border-radius: 8px; font-size: .74rem; }
+.batch-card.is-error { border-color: #fecaca; background: #fff7f7; }
+.batch-card.is-error .batch-card-num { color: var(--err); background: #fee2e2; }
+.batch-card-error-msg { flex: 1; padding: 6px 0; font-size: .78rem; font-weight: 600; color: var(--err); line-height: 1.5; word-break: keep-all; }
+.batch-print-head { margin-bottom: 4mm; font-size: 10.5pt; font-weight: 800; }
+.print-only { display: none; }
+body.mode-batch #errorMsg { display: none !important; }
+
 /* ── 콘텐츠 섹션 ── */
 .section { padding: 46px 0; }
 .section-alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -156,6 +207,15 @@ th { background: #f8f9fd; font-size: .85rem; color: var(--muted); white-space: n
 tr:last-child td { border-bottom: 0; }
 td code { background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 6px; font-size: .85em; }
 .note-box { margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: #fffbeb; border: 1px solid #fde68a; color: #78350f; font-size: .88rem; line-height: 1.65; }
+
+.guide-batch {
+  margin-top: 18px; padding: 22px 24px; border-radius: var(--radius);
+  background: linear-gradient(120deg, var(--accent-soft), #f5f0ff); border: 1px solid #d9dcfb;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.guide-batch-text h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.guide-batch-text p { margin: 0; color: #374151; font-size: .92rem; line-height: 1.7; }
+.guide-batch-btn { flex: none; white-space: nowrap; }
 
 /* ── FAQ ── */
 .faq-list { max-width: 800px; margin: 0 auto; display: grid; gap: 10px; }
@@ -192,11 +252,12 @@ td code { background: var(--accent-soft); color: var(--accent); padding: 1px 6px
 
 /* ── 반응형 ── */
 @media (max-width: 900px) {
-  .tool-card { grid-template-columns: 1fr; }
+  .tool-card, .tool-card.batch-mode { grid-template-columns: 1fr; }
   .tool-controls { border-right: 0; border-bottom: 1px solid var(--line); }
   .steps { grid-template-columns: 1fr; }
   .site-nav a { padding: 8px 9px; font-size: .87rem; }
   .brand small { display: none; }
+  .guide-batch { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 640px) {
   .wrap { width: min(1120px, calc(100% - 28px)); }
@@ -212,7 +273,37 @@ td code { background: var(--accent-soft); color: var(--accent); padding: 1px 6px
   .field-row { grid-template-columns: 1fr; gap: 0; }
   .type-tabs { grid-template-columns: repeat(2, 1fr); }
   .download-row { grid-template-columns: 1fr; }
+  .mode-tab { font-size: .88rem; height: 42px; }
+  .batch-actions { grid-template-columns: 1fr; }
+  .batch-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .guide-batch { padding: 18px; }
 }
 @media print {
   .site-header, .site-footer, .tool-controls { display: none; }
+
+  body.mode-batch { background: #fff; }
+  body.mode-batch .hero,
+  body.mode-batch main > section:not(#tool),
+  body.mode-batch .mode-tabs,
+  body.mode-batch .batch-toolbar,
+  body.mode-batch #batchErrorMsg,
+  body.mode-batch .batch-preview > .privacy-note { display: none !important; }
+  body.mode-batch .tool-section { padding: 0; }
+  body.mode-batch .tool-section .wrap { width: 100%; }
+  body.mode-batch .tool-card { display: block; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+  body.mode-batch .tool-preview { display: block; padding: 0; background: #fff; }
+  body.mode-batch .print-only { display: block; }
+  body.mode-batch .batch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  body.mode-batch .batch-card {
+    border: 1px solid #b6bccd; border-radius: 0; box-shadow: none; padding: 3mm;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  body.mode-batch .batch-card.is-error { display: none !important; }
+  body.mode-batch .batch-card-num, body.mode-batch .batch-card-png { display: none !important; }
+  body.mode-batch .batch-card-head { margin-bottom: 2mm; min-height: 0; }
+  body.mode-batch .batch-card-label { font-size: 9pt; white-space: normal; overflow: visible; text-overflow: clip; }
+  body.mode-batch .batch-card-stage { padding: 1mm 0; min-height: 0; overflow: visible; }
+  body.mode-batch .batch-card-stage svg { max-height: 38mm; width: auto; max-width: 100%; margin: 0 auto; }
+  body.mode-batch .batch-card-foot { display: none; }
+  body.mode-batch .batch-card-value { font-size: 8pt; white-space: normal; overflow: visible; text-overflow: clip; }
 }
