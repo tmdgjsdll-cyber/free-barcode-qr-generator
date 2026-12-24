@@ -8,6 +8,8 @@
   }
 
   var $ = function (id) { return document.getElementById(id); };
+  var t = function (key, params) { return window.t ? window.t(key, params) : key; };
+  var isEn = function () { return !!(window.RTTP_I18N && window.RTTP_I18N.isEn && window.RTTP_I18N.isEn()); };
 
   var dom = {
     tabs: Array.prototype.slice.call(document.querySelectorAll('.type-tab')),
@@ -149,6 +151,42 @@
     ean8: '미니 초콜릿, 1234567\n딸기 우유 200ml, 1234568',
     qr: '매장 메뉴, https://example.com/menu\n리뷰 작성, https://example.com/review'
   };
+  var BATCH_PLACEHOLDERS_EN = {
+    code128: 'Wireless Mouse, SKU-2026-001\nMechanical Keyboard, SKU-2026-002\nSKU-2026-003',
+    ean13: 'Organic Green Tea 100 bags, 880123456789\nJeju Tangerine Juice, 880123456790',
+    ean8: 'Mini Chocolate, 1234567\nStrawberry Milk 200ml, 1234568',
+    qr: 'Store Menu, https://example.com/menu\nLeave a Review, https://example.com/review'
+  };
+  var BATCH_SAMPLES_EN = {
+    code128: [
+      'Wireless Mouse, SKU-2026-001',
+      'Mechanical Keyboard, SKU-2026-002',
+      'USB-C Cable, SKU-2026-003',
+      'Laptop Stand, SKU-2026-004',
+      'USB-C Charger, SKU-2026-005'
+    ].join('\n'),
+    ean13: [
+      'Organic Green Tea 100 bags, 880123456789',
+      'Jeju Tangerine Juice, 880123456790',
+      'Sesame Oil 300ml, 880123456791',
+      'Organic Brown Rice 2kg, 880123456792',
+      'Perilla Oil 250ml, 880123456793'
+    ].join('\n'),
+    ean8: [
+      'Mini Chocolate, 1234567',
+      'Strawberry Milk 200ml, 1234568',
+      'Banana Milk 200ml, 1234569',
+      'Plain Yogurt, 1234570',
+      'Apple Juice 190ml, 1234571'
+    ].join('\n'),
+    qr: [
+      'Store Menu, https://example.com/menu',
+      'Leave a Review, https://example.com/review',
+      'Wi-Fi Info, https://example.com/wifi',
+      'Event Page, https://example.com/event',
+      'Contact Us, https://example.com/contact'
+    ].join('\n')
+  };
   var BATCH_SAMPLES = {
     code128: [
       '무선 마우스, SKU-2026-001',
@@ -194,8 +232,8 @@
     var name = totalLen === 13 ? 'EAN-13' : 'EAN-8';
     var dataLen = totalLen - 1;
     var digits = raw.replace(/[\s-]/g, '');
-    if (!digits) return { error: '바코드 숫자를 입력해 주세요.' };
-    if (!/^[0-9]+$/.test(digits)) return { error: name + '은(는) 숫자만 입력할 수 있습니다.' };
+    if (!digits) return { error: t('바코드 숫자를 입력해 주세요.') };
+    if (!/^[0-9]+$/.test(digits)) return { error: t('{name}은(는) 숫자만 입력할 수 있습니다.', { name: name }) };
     if (digits.length === dataLen) {
       var cd = eanCheckDigit(digits);
       return { value: digits + cd, autoCheck: cd };
@@ -203,20 +241,20 @@
     if (digits.length === totalLen) {
       var expect = eanCheckDigit(digits.slice(0, dataLen));
       if (parseInt(digits.charAt(dataLen), 10) !== expect) {
-        return { error: '체크 디지트가 올바르지 않습니다. ' + totalLen + '번째 숫자는 ' + expect + '이어야 합니다. (' + name + '은 ' + dataLen + '자리만 입력하면 자동으로 계산됩니다.)' };
+        return { error: t('체크 디지트가 올바르지 않습니다. {total}번째 숫자는 {expect}이어야 합니다. ({name}은 {data}자리만 입력하면 자동으로 계산됩니다.)', { total: totalLen, expect: expect, name: name, data: dataLen }) };
       }
       return { value: digits };
     }
-    return { error: name + '은 ' + dataLen + '자리(체크 디지트 자동 계산) 또는 ' + totalLen + '자리를 입력해 주세요. (현재 ' + digits.length + '자리)' };
+    return { error: t('{name}은 {data}자리(체크 디지트 자동 계산) 또는 {total}자리를 입력해 주세요. (현재 {cur}자리)', { name: name, data: dataLen, total: totalLen, cur: digits.length }) };
   }
 
   /* ── SVG 생성: 바코드 ── */
   function buildBarcodeSvg(type, raw) {
     var format, value, autoCheck = null;
     if (type === 'code128') {
-      if (!raw) return { error: '바코드 내용을 입력해 주세요.' };
+      if (!raw) return { error: t('바코드 내용을 입력해 주세요.') };
       if (!/^[\x20-\x7E]+$/.test(raw)) {
-        return { error: 'Code128은 영문·숫자·기호(ASCII)만 지원합니다. 한글은 QR코드를 이용해 주세요.' };
+        return { error: t('Code128은 영문·숫자·기호(ASCII)만 지원합니다. 한글은 QR코드를 이용해 주세요.') };
       }
       format = 'CODE128';
       value = raw;
@@ -260,9 +298,9 @@
         valid: function (isValid) { ok = isValid !== false; return isValid !== false; }
       });
     } catch (e) {
-      return { error: '이 값으로는 바코드를 만들 수 없습니다. 입력값을 확인해 주세요.' };
+      return { error: t('이 값으로는 바코드를 만들 수 없습니다. 입력값을 확인해 주세요.') };
     }
-    if (!ok) return { error: '입력값이 해당 바코드 규격에 맞지 않습니다.' };
+    if (!ok) return { error: t('입력값이 해당 바코드 규격에 맞지 않습니다.') };
 
     svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     var str = new XMLSerializer().serializeToString(svgEl);
@@ -270,8 +308,8 @@
     var h = parseFloat(svgEl.getAttribute('height')) || 0;
 
     var notes = [];
-    if (autoCheck !== null) notes.push('체크 디지트 ' + autoCheck + ' 자동 계산');
-    if (type === 'code128') notes.push(value.length + '자');
+    if (autoCheck !== null) notes.push(t('체크 디지트 {n} 자동 계산', { n: autoCheck }));
+    if (type === 'code128') notes.push(t('{n}자', { n: value.length }));
 
     return { svg: str, width: w, height: h, value: value, notes: notes };
   }
@@ -282,7 +320,7 @@
   }
 
   function buildQrSvg(raw) {
-    if (!raw) return { error: 'QR코드에 담을 내용을 입력해 주세요.' };
+    if (!raw) return { error: t('QR코드에 담을 내용을 입력해 주세요.') };
     var ecl = dom.qrEcl.value;
     var cell = parseInt(dom.qrSizeRange.value, 10);
     var marginModules = parseInt(dom.marginRange.value, 10);
@@ -295,14 +333,14 @@
       qr.addData(raw, 'Byte');
       qr.make();
     } catch (e) {
-      return { error: '내용이 너무 길어 QR코드로 만들 수 없습니다. 내용을 줄이거나 오류 정정 레벨을 낮춰 보세요.' };
+      return { error: t('내용이 너무 길어 QR코드로 만들 수 없습니다. 내용을 줄이거나 오류 정정 레벨을 낮춰 보세요.') };
     }
 
     var count = qr.getModuleCount();
     var total = count + marginModules * 2;
     var sizePx = total * cell;
     var parts = [];
-    parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + sizePx + '" height="' + sizePx + '" viewBox="0 0 ' + sizePx + ' ' + sizePx + '" shape-rendering="crispEdges" role="img" aria-label="QR 코드">');
+    parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + sizePx + '" height="' + sizePx + '" viewBox="0 0 ' + sizePx + ' ' + sizePx + '" shape-rendering="crispEdges" role="img" aria-label="' + escapeXml(t('QR 코드')) + '">');
     parts.push('<rect width="' + sizePx + '" height="' + sizePx + '" fill="' + bg + '"/>');
     var d = '';
     for (var r = 0; r < count; r++) {
@@ -328,7 +366,7 @@
       width: sizePx,
       height: sizePx,
       value: raw,
-      notes: ['모듈 ' + count + '×' + count, '오류 정정 ' + ecl]
+      notes: [t('모듈 {a}×{b}', { a: count, b: count }), t('오류 정정 {e}', { e: ecl })]
     };
   }
 
@@ -345,7 +383,7 @@
 
   function setEmpty(message) {
     dom.previewStage.innerHTML = '<p class="preview-empty">' + escapeXml(message) + '</p>';
-    dom.previewMeta.textContent = '값을 입력하면 실시간으로 코드가 생성됩니다.';
+    dom.previewMeta.textContent = t('값을 입력하면 실시간으로 코드가 생성됩니다.');
     dom.downloadPng.disabled = true;
     dom.downloadSvg.disabled = true;
     state.svgString = '';
@@ -359,7 +397,7 @@
 
     var ecl = dom.qrEcl.value;
     var eclText = { L: 'L · 약 7% 복원', M: 'M · 기본', Q: 'Q · 약 25% 복원', H: 'H · 약 30% 복원' };
-    dom.qrEclNote.textContent = eclText[ecl] || ecl;
+    dom.qrEclNote.textContent = eclText[ecl] ? t(eclText[ecl]) : ecl;
   }
 
   function render() {
@@ -371,14 +409,14 @@
     var raw = dom.valueInput.value.trim();
 
     if (!raw) {
-      setEmpty(type === 'qr' ? 'QR코드에 담을 내용을 입력하세요.' : '바코드 내용을 입력하세요.');
+      setEmpty(type === 'qr' ? t('QR코드에 담을 내용을 입력하세요.') : t('바코드 내용을 입력하세요.'));
       return;
     }
 
     var result = type === 'qr' ? buildQrSvg(raw) : buildBarcodeSvg(type, raw);
     if (result.error) {
       showError(result.error);
-      setEmpty('입력값을 확인해 주세요.');
+      setEmpty(t('입력값을 확인해 주세요.'));
       return;
     }
 
@@ -389,7 +427,7 @@
     dom.downloadPng.disabled = false;
     dom.downloadSvg.disabled = false;
 
-    var typeName = { code128: 'Code128', ean13: 'EAN-13', ean8: 'EAN-8', qr: 'QR코드' }[type];
+    var typeName = { code128: 'Code128', ean13: 'EAN-13', ean8: 'EAN-8', qr: t('QR코드') }[type];
     var meta = [typeName];
     meta = meta.concat(result.notes || []);
     meta.push(Math.round(result.width) + ' × ' + Math.round(result.height) + ' px');
@@ -410,12 +448,12 @@
       tab.setAttribute('aria-selected', selected ? 'true' : 'false');
     });
 
-    dom.valueLabel.textContent = cfg.label;
-    dom.valueHint.textContent = cfg.hint;
+    dom.valueLabel.textContent = t(cfg.label);
+    dom.valueHint.textContent = t(cfg.hint);
     dom.valueInput.placeholder = cfg.placeholder;
     dom.valueInput.value = state.values[type];
 
-    dom.widthLabel.textContent = cfg.widthLabel;
+    dom.widthLabel.textContent = t(cfg.widthLabel);
     dom.widthRange.min = type === 'qr' ? 2 : 1;
     dom.widthRange.max = type === 'qr' ? 12 : 4;
     dom.widthRange.step = type === 'qr' ? 1 : 0.5;
@@ -423,8 +461,8 @@
 
     dom.heightRange.value = cfg.heightDefault;
 
-    dom.marginLabel.firstChild.nodeValue = cfg.marginLabel + ' ';
-    dom.marginUnit.textContent = type === 'qr' ? ' 모듈' : 'px';
+    dom.marginLabel.firstChild.nodeValue = t(cfg.marginLabel) + ' ';
+    dom.marginUnit.textContent = type === 'qr' ? ' ' + t('모듈') : 'px';
     dom.marginRange.max = cfg.marginMax;
     dom.marginRange.value = cfg.marginDefault;
 
@@ -474,7 +512,7 @@
           URL.revokeObjectURL(url);
           canvas.toBlob(function (blob) {
             if (blob) resolve(blob);
-            else reject(new Error('PNG 변환에 실패했습니다.'));
+            else reject(new Error(t('PNG 변환에 실패했습니다.')));
           }, 'image/png');
         } catch (err) {
           URL.revokeObjectURL(url);
@@ -483,7 +521,7 @@
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
-        reject(new Error('PNG 변환에 실패했습니다.'));
+        reject(new Error(t('PNG 변환에 실패했습니다.')));
       };
       img.src = url;
     });
@@ -494,14 +532,14 @@
     var btn = dom.downloadPng;
     var originalText = btn.textContent;
     btn.disabled = true;
-    btn.textContent = '저장 중…';
+    btn.textContent = t('저장 중…');
     clearError();
     svgToPngBlob(state.svgString, state.width, state.height, 4, dom.bgColor.value)
       .then(function (blob) {
         downloadBlob(blob, state.fileNameBase + '.png');
       })
       .catch(function (err) {
-        showError(err && err.message ? err.message : 'PNG 저장 중 오류가 발생했습니다.');
+        showError(err && err.message ? err.message : t('PNG 저장 중 오류가 발생했습니다.'));
       })
       .finally(function () {
         btn.disabled = false;
@@ -561,7 +599,7 @@
   }
 
   function updateBatchTypeInfo() {
-    dom.batchInput.placeholder = BATCH_PLACEHOLDERS[state.type] || '';
+    dom.batchInput.placeholder = (isEn() ? BATCH_PLACEHOLDERS_EN : BATCH_PLACEHOLDERS)[state.type] || '';
   }
 
   function showBatchError(message) {
@@ -578,11 +616,11 @@
     state.batch.generated = false;
     state.batch.items = [];
     state.batch.truncated = 0;
-    dom.batchSummary.innerHTML = message || '아직 생성된 카드가 없습니다. 왼쪽에 코드를 입력하고 <strong>일괄 생성</strong>을 눌러 주세요.';
-    dom.batchGrid.innerHTML = '<p class="preview-empty batch-empty">한 줄에 하나씩 입력하고 <strong>일괄 생성</strong>을 누르면 여기에 카드가 표시됩니다.</p>';
+    dom.batchSummary.innerHTML = message || t('아직 생성된 카드가 없습니다. 왼쪽에 코드를 입력하고 <strong>일괄 생성</strong>을 눌러 주세요.');
+    dom.batchGrid.innerHTML = '<p class="preview-empty batch-empty">' + t('한 줄에 하나씩 입력하고 <strong>일괄 생성</strong>을 누르면 여기에 카드가 표시됩니다.') + '</p>';
     dom.downloadZip.disabled = true;
     dom.printBatch.disabled = true;
-    dom.batchPrintHead.textContent = '바코드랩 일괄 라벨';
+    dom.batchPrintHead.textContent = t('바코드랩 일괄 라벨');
     clearBatchError();
   }
 
@@ -591,7 +629,7 @@
     clearBatchError();
     var lines = getBatchLines();
     if (!lines.length) {
-      showBatchEmptyState('입력된 코드가 없습니다. 왼쪽에 한 줄 이상 입력해 주세요.');
+      showBatchEmptyState(t('입력된 코드가 없습니다. 왼쪽에 한 줄 이상 입력해 주세요.'));
       return;
     }
     var truncated = Math.max(0, lines.length - MAX_BATCH);
@@ -622,9 +660,9 @@
     }
     var errorCount = items.length - validCount;
 
-    var summary = '<strong>총 ' + items.length + '개</strong> · <span class="sum-ok">정상 ' + validCount + '개</span>';
-    if (errorCount) summary += ' · <span class="sum-err">오류 ' + errorCount + '개</span>';
-    if (state.batch.truncated) summary += ' · <span class="sum-err">최대 ' + MAX_BATCH + '개 초과 ' + state.batch.truncated + '개 제외</span>';
+    var summary = t('<strong>총 {n}개</strong> · <span class="sum-ok">정상 {ok}개</span>', { n: items.length, ok: validCount });
+    if (errorCount) summary += ' · ' + t('<span class="sum-err">오류 {err}개</span>', { err: errorCount });
+    if (state.batch.truncated) summary += ' · ' + t('<span class="sum-err">최대 {max}개 초과 {n}개 제외</span>', { max: MAX_BATCH, n: state.batch.truncated });
     dom.batchSummary.innerHTML = summary;
 
     var html = '';
@@ -639,13 +677,13 @@
       if (it.error) {
         html += '<article class="batch-card is-error" data-idx="' + j + '">' + head +
           '<div class="batch-card-error-msg">⚠ ' + escapeXml(it.error) + '</div>' +
-          '<div class="batch-card-foot"><span class="batch-card-value" title="' + valText + '">' + (valText || '(빈 값)') + '</span></div>' +
+          '<div class="batch-card-foot"><span class="batch-card-value" title="' + valText + '">' + (valText || escapeXml(t('(빈 값)'))) + '</span></div>' +
           '</article>';
       } else {
         html += '<article class="batch-card" data-idx="' + j + '">' + head +
           '<div class="batch-card-stage">' + it.result.svg + '</div>' +
           '<div class="batch-card-foot"><span class="batch-card-value" title="' + valText + '">' + valText + '</span>' +
-          '<button type="button" class="btn ghost batch-card-png" data-idx="' + j + '" aria-label="' + num + '번 코드 PNG 다운로드">⬇ PNG</button></div>' +
+          '<button type="button" class="btn ghost batch-card-png" data-idx="' + j + '" aria-label="' + escapeXml(t('{num}번 코드 PNG 다운로드', { num: num })) + '">⬇ PNG</button></div>' +
           '</article>';
       }
     }
@@ -653,7 +691,7 @@
 
     dom.downloadZip.disabled = validCount === 0;
     dom.printBatch.disabled = validCount === 0;
-    dom.batchPrintHead.textContent = '바코드랩 일괄 라벨 · ' + TYPE_NAMES[state.type] + ' · ' + validCount + '개';
+    dom.batchPrintHead.textContent = t('바코드랩 일괄 라벨 · {type} · {n}개', { type: state.type === 'qr' ? t('QR코드') : TYPE_NAMES[state.type], n: validCount });
   }
 
   function batchFileBase(it, idx) {
@@ -677,7 +715,7 @@
         downloadBlob(blob, batchFileBase(it, idx) + '.png');
       })
       .catch(function (err) {
-        showBatchError(err && err.message ? err.message : 'PNG 저장 중 오류가 발생했습니다.');
+        showBatchError(err && err.message ? err.message : t('PNG 저장 중 오류가 발생했습니다.'));
       })
       .finally(function () {
         btn.disabled = false;
@@ -782,7 +820,7 @@
           var blob = makeZipBlob(files);
           downloadBlob(blob, 'barcodelab-' + state.type + '-' + files.length + 'items.zip');
         } catch (e) {
-          showBatchError('ZIP 파일 생성 중 오류가 발생했습니다.');
+          showBatchError(t('ZIP 파일 생성 중 오류가 발생했습니다.'));
         }
         state.batch.zipping = false;
         btn.disabled = false;
@@ -790,7 +828,7 @@
         return;
       }
       var it = valid[i];
-      btn.textContent = 'ZIP 생성 중… (' + (i + 1) + '/' + valid.length + ')';
+      btn.textContent = t('ZIP 생성 중… ({i}/{n})', { i: i + 1, n: valid.length });
       var r = it.result;
       svgToPngBlob(r.svg, r.width, r.height, 4, dom.bgColor.value)
         .then(function (b) { return b.arrayBuffer(); })
@@ -803,7 +841,7 @@
           state.batch.zipping = false;
           btn.disabled = false;
           btn.textContent = original;
-          showBatchError(err && err.message ? err.message : 'ZIP 생성 중 오류가 발생했습니다.');
+          showBatchError(err && err.message ? err.message : t('ZIP 생성 중 오류가 발생했습니다.'));
         });
     }
     next();
@@ -889,7 +927,7 @@
     }
   });
   dom.fillSample.addEventListener('click', function () {
-    dom.batchInput.value = BATCH_SAMPLES[state.type] || '';
+    dom.batchInput.value = (isEn() ? BATCH_SAMPLES_EN : BATCH_SAMPLES)[state.type] || '';
     updateBatchCount();
     generateBatch();
   });
@@ -911,6 +949,14 @@
     var tool = document.getElementById('tool');
     if (tool && tool.scrollIntoView) tool.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () { if (dom.batchInput && dom.batchInput.focus) dom.batchInput.focus(); }, 350);
+  });
+
+  /* ── 언어 전환 ── */
+  document.addEventListener('rttp:langchange', function () {
+    updateBatchTypeInfo();
+    render();
+    updateBatchCount();
+    if (state.batch.generated) renderBatchGrid();
   });
 
   /* ── 시작 ── */
